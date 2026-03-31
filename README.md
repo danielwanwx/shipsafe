@@ -1,28 +1,28 @@
-# ShipSafe
+# LeakWall
 
 Pre-publish supply chain security scanner for npm and pip packages. Zero dependencies.
 
-Born from the week that broke the supply chain: **axios trojaned** (RAT via postinstall), **telnyx compromised** (WAV steganography payload), **Claude Code source leaked** (60MB sourcemap in npm) -- all within 7 days. ShipSafe catches these before you publish.
+Born from the week that broke the supply chain: **axios trojaned** (RAT via postinstall), **telnyx compromised** (WAV steganography payload), **Claude Code source leaked** (60MB sourcemap in npm) -- all within 7 days. LeakWall catches these before you publish.
 
 ## Install
 
 ```bash
-pip install shipsafe
+pip install leakwall
 ```
 
 ## Quick Start
 
 ```bash
 # Scan your project before publishing
-shipsafe .
+leakwall .
 
 # Scan a built package
-shipsafe dist/
-shipsafe my-package-1.0.0.tar.gz
-shipsafe my_package-1.0.0-py3-none-any.whl
+leakwall dist/
+leakwall my-package-1.0.0.tar.gz
+leakwall my_package-1.0.0-py3-none-any.whl
 
 # CI mode (JSON output, fail on high+)
-shipsafe --json --fail-on high .
+leakwall --json --fail-on high .
 ```
 
 ## What It Detects
@@ -43,7 +43,7 @@ shipsafe --json --fail-on high .
 
 ### Live Advisory Feed
 
-ShipSafe doesn't rely on a hardcoded list. It pulls from multiple sources:
+LeakWall doesn't rely on a hardcoded list. It pulls from multiple sources:
 
 ```
 Built-in (18 known malicious packages)
@@ -54,13 +54,13 @@ Built-in (18 known malicious packages)
 
 ```bash
 # Force refresh advisory cache before scanning
-shipsafe --refresh .
+leakwall --refresh .
 
 # Check a package version against live registry
-shipsafe --online .
+leakwall --online .
 ```
 
-Advisory cache: `~/.cache/shipsafe/advisories.json` (24h TTL, auto-refreshes).
+Advisory cache: `~/.cache/leakwall/advisories.json` (24h TTL, auto-refreshes).
 
 ### Lockfile Support
 
@@ -91,7 +91,7 @@ Checks dependency names against 40 popular npm/pypi packages using Levenshtein d
 ## CLI Reference
 
 ```
-shipsafe <target>              Scan directory, .tar.gz, .tgz, or .whl
+leakwall <target>              Scan directory, .tar.gz, .tgz, or .whl
 
 Options:
   --json                       Output results as JSON
@@ -109,14 +109,14 @@ Options:
 name: Security
 on: [push, pull_request]
 jobs:
-  shipsafe:
+  leakwall:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install shipsafe
-      - run: shipsafe --fail-on high .
+      - run: pip install leakwall
+      - run: leakwall --fail-on high .
 ```
 
 ### Pre-publish Hook (npm)
@@ -124,7 +124,7 @@ jobs:
 ```json
 {
   "scripts": {
-    "prepublishOnly": "shipsafe ."
+    "prepublishOnly": "leakwall ."
   }
 }
 ```
@@ -134,13 +134,13 @@ jobs:
 ```toml
 # pyproject.toml (with hatch)
 [tool.hatch.build.hooks.custom]
-pre-build = "shipsafe ."
+pre-build = "leakwall ."
 ```
 
 ## Example Output
 
 ```
-  ShipSafe Scan: ./my-package
+  LeakWall Scan: ./my-package
   Files scanned: 142
   Duration: 230ms
 
@@ -157,12 +157,12 @@ pre-build = "shipsafe ."
   [HIGH] Windows PE executable found in package
      vendor/helper.node
 
-  ShipSafe [FAILED]: 2 critical, 2 high (142 files)
+  LeakWall [FAILED]: 2 critical, 2 high (142 files)
 ```
 
 ## How It's Different
 
-| | ShipSafe | npm audit / pip-audit | Snyk / Socket |
+| | LeakWall | npm audit / pip-audit | Snyk / Socket |
 |---|---|---|---|
 | **Scans your own package** | Yes | No (scans dependencies) | Partial |
 | **Source map detection** | Yes | No | No |

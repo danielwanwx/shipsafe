@@ -1,4 +1,4 @@
-"""ShipSafe CLI — scan packages from the command line."""
+"""LeakWall CLI — scan packages from the command line."""
 
 from __future__ import annotations
 
@@ -6,13 +6,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from shipsafe.advisory import AdvisoryFeed
-from shipsafe.scanner import Scanner, Severity
+from leakwall.advisory import AdvisoryFeed
+from leakwall.scanner import Scanner, Severity
 
 
 def main(args: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="shipsafe",
+        prog="leakwall",
         description="Pre-publish security scanner — catch sourcemaps, credentials, and supply chain risks",
     )
     parser.add_argument("target", help="Directory, .tar.gz, .tgz, or .whl to scan")
@@ -77,7 +77,7 @@ def main(args: list[str] | None = None) -> None:
 
 
 def _print_human(result) -> None:
-    print(f"\n  ShipSafe Scan: {result.target}")
+    print(f"\n  LeakWall Scan: {result.target}")
     print(f"  Files scanned: {result.files_scanned}")
     print(f"  Duration: {result.duration_ms}ms\n")
 

@@ -1,10 +1,10 @@
-"""Tests for ShipSafe scanner."""
+"""Tests for LeakWall scanner."""
 
 import json
 import tempfile
 from pathlib import Path
 
-from shipsafe.scanner import Finding, Scanner, ScanResult, Severity, _check_typosquat, _edit_distance
+from leakwall.scanner import Finding, Scanner, ScanResult, Severity, _check_typosquat, _edit_distance
 
 
 class TestSourcemapDetection:
@@ -369,26 +369,26 @@ class TestBinaryPayload:
 
 class TestAdvisoryFeed:
     def test_builtin_advisories_present(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         advisories = feed.get_advisories()
         assert len(advisories) >= 15  # builtins
 
     def test_is_compromised_finds_axios(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         result = feed.is_compromised("axios", "1.14.1")
         assert result is not None
         assert result.package == "axios"
 
     def test_is_compromised_safe_version(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         result = feed.is_compromised("axios", "1.13.5")
         assert result is None
 
     def test_cache_roundtrip(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed, Advisory
+        from leakwall.advisory import AdvisoryFeed, Advisory
         with tempfile.TemporaryDirectory() as td:
             feed = AdvisoryFeed(cache_dir=td)
             feed._save_cache([Advisory("test", "1.0", "npm", "test advisory", "test")])
@@ -397,20 +397,20 @@ class TestAdvisoryFeed:
             assert loaded[0].package == "test"
 
     def test_is_compromised_finds_event_stream(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         result = feed.is_compromised("event-stream", "3.3.6")
         assert result is not None
         assert "flatmap-stream" in result.description
 
     def test_is_compromised_finds_node_ipc(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         result = feed.is_compromised("node-ipc", "10.1.1")
         assert result is not None
 
     def test_get_advisories_includes_all_builtins(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed, _BUILTIN
+        from leakwall.advisory import AdvisoryFeed, _BUILTIN
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         advisories = feed.get_advisories()
         for builtin in _BUILTIN:
@@ -436,7 +436,7 @@ class TestScannerWithAdvisoryFeed:
             )
 
     def test_scanner_accepts_custom_feed(self) -> None:
-        from shipsafe.advisory import AdvisoryFeed
+        from leakwall.advisory import AdvisoryFeed
         feed = AdvisoryFeed(cache_dir=tempfile.mkdtemp())
         scanner = Scanner(feed=feed)
         with tempfile.TemporaryDirectory() as td:

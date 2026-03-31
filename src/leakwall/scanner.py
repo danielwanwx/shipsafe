@@ -1,4 +1,4 @@
-"""ShipSafe scanner engine — detects supply chain risks in packages."""
+"""LeakWall scanner engine — detects supply chain risks in packages."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
-from shipsafe.advisory import AdvisoryFeed
+from leakwall.advisory import AdvisoryFeed
 
 
 class Severity(Enum):
@@ -60,7 +60,7 @@ class ScanResult:
             counts[f.severity.value] = counts.get(f.severity.value, 0) + 1
         parts = [f"{v} {k}" for k, v in sorted(counts.items())]
         status = "PASSED" if self.passed else "FAILED"
-        return f"ShipSafe [{status}]: {', '.join(parts) or 'clean'} ({self.files_scanned} files)"
+        return f"LeakWall [{status}]: {', '.join(parts) or 'clean'} ({self.files_scanned} files)"
 
 
 # --- Rule Definitions ---
@@ -565,7 +565,7 @@ class Scanner:
             else:
                 return None
 
-            req = urllib.request.Request(url, headers={"User-Agent": "shipsafe/0.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "leakwall/0.1"})
             with urllib.request.urlopen(req, timeout=5) as resp:
                 if ecosystem == "pypi":
                     data = json.loads(resp.read().decode())

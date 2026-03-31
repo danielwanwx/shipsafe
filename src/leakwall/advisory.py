@@ -49,7 +49,7 @@ _BUILTIN: tuple[Advisory, ...] = (
 )
 
 # Remote JSON URL (GitHub-hosted, editable without release)
-_REMOTE_URL = "https://raw.githubusercontent.com/danielwanwx/shipsafe/main/data/compromised.json"
+_REMOTE_URL = "https://raw.githubusercontent.com/danielwanwx/leakwall/main/data/compromised.json"
 
 # Cache settings
 _CACHE_TTL_SECONDS = 86400  # 24 hours
@@ -61,7 +61,7 @@ class AdvisoryFeed:
 
     def __init__(self, cache_dir: str | Path | None = None) -> None:
         if cache_dir is None:
-            cache_dir = Path.home() / ".cache" / "shipsafe"
+            cache_dir = Path.home() / ".cache" / "leakwall"
         self._cache_dir = Path(cache_dir)
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._cache_file = self._cache_dir / "advisories.json"
@@ -142,7 +142,7 @@ class AdvisoryFeed:
     def _fetch_remote_json(self) -> list[Advisory] | None:
         """Fetch advisory list from GitHub-hosted JSON."""
         try:
-            req = urllib.request.Request(_REMOTE_URL, headers={"User-Agent": "shipsafe/0.1"})
+            req = urllib.request.Request(_REMOTE_URL, headers={"User-Agent": "leakwall/0.1"})
             with urllib.request.urlopen(req, timeout=_FETCH_TIMEOUT) as resp:
                 data = json.loads(resp.read().decode())
                 return [Advisory(
@@ -165,7 +165,7 @@ class AdvisoryFeed:
             req = urllib.request.Request(
                 "https://api.osv.dev/v1/query",
                 data=query,
-                headers={"Content-Type": "application/json", "User-Agent": "shipsafe/0.1"},
+                headers={"Content-Type": "application/json", "User-Agent": "leakwall/0.1"},
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=_FETCH_TIMEOUT) as resp:
