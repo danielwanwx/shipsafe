@@ -1,0 +1,27 @@
+[project]
+name = "shipsafe"
+version = "0.1.0"
+description = "Pre-publish security scanner for npm/pip packages — catch sourcemaps, credentials, and supply chain risks before they ship"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Javis Wan"}]
+dependencies = []
+
+[project.scripts]
+shipsafe = "shipsafe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
